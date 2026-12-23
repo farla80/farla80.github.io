@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Minden nap levágunk egy centit: ennyi nap van hátra az intézmény napig, 2027. január 4-ig.">
 <meta name="theme-color" content="#14644f">
-<title>Intézmény nap – visszaszámláló</title>
+<title>Téli szünet – visszaszámláló</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314644f'/%3E%3Cpath d='M3 10h26v12H3z' fill='%23ffd02e'/%3E%3Cpath d='M8 10v5M13 10v7M18 10v5M23 10v7' stroke='%23231f14' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 /* Barlow Condensed (SIL Open Font License 1.1), beágyazva, hogy internet nélkül is működjön. */
@@ -309,17 +309,17 @@ button:focus-visible { outline: 3px solid var(--tape); outline-offset: 3px; }
     shown = value;
     if (value > 0) {
       headline.innerHTML = '<span class="count"><span>Még</span> <b>' + value + "</b> <span>nap</span></span>";
-      detail.textContent = "van hátra az intézmény napig: " + longDate(TARGET);
+      detail.textContent = "van hátra az iskola kezdésig (" + longDate(TARGET) +"ig)";
     } else if (value === 0) {
-      headline.innerHTML = '<span class="finale">Végre intézmény nap van!</span>';
+      headline.innerHTML = '<span class="finale">Végre iskola van!</span>';
       detail.textContent = longDate(TARGET) + ". Elfogyott a centi.";
     } else {
       headline.innerHTML = '<span class="finale past">Elfogyott a centi</span>';
-      detail.textContent = "Az intézmény nap ekkor volt: " + longDate(TARGET);
+      detail.textContent = "Az iskola kezdés ekkor volt: " + longDate(TARGET);
     }
     if (changed) (headline.querySelector("b") || headline.firstElementChild).classList.add("snap");
     if (value === n || value < 0) {
-      document.title = headline.textContent + " – Intézmény nap";
+      document.title = headline.textContent + " van hátra az iskola kezdésig";
       $("announce").textContent = headline.textContent + " " + detail.textContent;
     }
   }
